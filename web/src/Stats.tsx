@@ -25,6 +25,7 @@ export function Stats({ items, meta }: { items: Listing[]; meta: Meta }) {
       perM2: median(xs.filter((x) => x.type === 'nha' || x.type === 'dat').map((x) => x.pricePerM2!).filter(Boolean)),
       price: median(xs.map((x) => x.price!).filter(Boolean)),
     }))
+    .filter((r) => r.n >= 5) // a district with 1–4 listings gives a meaningless median
     .sort((a, b) => (b.perM2 ?? 0) - (a.perM2 ?? 0));
   const maxPerM2 = Math.max(1, ...districtRows.map((r) => r.perM2 ?? 0));
 
@@ -42,7 +43,7 @@ export function Stats({ items, meta }: { items: Listing[]; meta: Meta }) {
     <div className="stats-grid">
       <div className="card wide">
         <h2>Giá/m² trung vị theo khu vực</h2>
-        <p className="note">Chỉ tính nhà và đất có giá và diện tích. Theo bộ lọc hiện tại.</p>
+        <p className="note">Chỉ tính nhà và đất có giá và diện tích, khu vực có từ 5 tin. Theo bộ lọc hiện tại.</p>
         <div className="bars">
           {districtRows.map((r) => (
             <div className="bar-row" key={r.d}>

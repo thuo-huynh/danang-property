@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 import statistics
+from urllib.parse import urlparse
 from datetime import date, timedelta
 
 from crawler.models import Listing, RawListing, SourceId, SourceLink
@@ -13,6 +14,9 @@ from crawler.normalize import (
 )
 
 CLOSED_RETENTION_DAYS = 60
+# Outside these, the number is a typo or a placeholder rather than an asking price/area.
+MIN_AREA, MAX_AREA = 5, 200_000  # m²
+MIN_PRICE, MAX_PRICE = 50_000_000, 2_000_000_000_000  # VND
 CARRIED = ("legal", "ward", "street", "lat", "lng", "direction", "bedrooms", "floors", "frontage", "detailed")
 
 
@@ -25,6 +29,8 @@ def _street(address: str | None) -> str | None:
     if not address:
         return None
     first = scrub_phones(address.split(",")[0]) or ""
+    if re.match(r"\s*(phường|xã|thị trấn|quận|huyện|thành phố|tp\.?)\s", first, re.I):
+        return None
     if re.search(r"\d", first):  # house numbers are too precise to publish
         first = re.sub(r"^\s*(số\s*)?[\d/]+[a-zA-Z]?\s*", "", first, flags=re.I)
         if re.search(r"\d", first):
@@ -35,7 +41,11 @@ def _street(address: str | None) -> str | None:
 
 def normalize(raw: RawListing, today: date) -> Listing:
     area = raw.area_m2 or parse_area(raw.area_text)
+    if area is not None and not (MIN_AREA <= area <= MAX_AREA):
+        area = None  # placeholders such as 999999999 m²
     price = raw.price_vnd or parse_price(raw.price_text, area)
+    if price is not None and not (MIN_PRICE <= price <= MAX_PRICE):
+        price = None
     title = scrub_phones(raw.title) or raw.title
     per_m2 = int(price / area) if price and area and area >= 5 else None
     return Listing(
@@ -45,7 +55,8 @@ def normalize(raw: RawListing, today: date) -> Listing:
         price=price,
         area=area,
         pricePerM2=per_m2,
-        district=find_district(raw.district, raw.address, raw.title),
+        # The URL often names the district ("ban-dat-quan-lien-chieu-da-nang").
+        district=find_district(raw.district, raw.address, urlparse(raw.url).path.replace("-", " "), raw.title),
         ward=clean_ward(raw.ward),
         street=_street(raw.address),
         legal=parse_legal(raw.legal_text, raw.title, raw.text[:3000]),

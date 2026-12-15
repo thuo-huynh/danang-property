@@ -47,3 +47,10 @@ def test_no_phone_numbers_in_output():
         x = normalize(raw, TODAY)
         text = f"{x.title} {x.street}"
         assert not re.search(r"0\d{2}[\s.]?\d{3}[\s.]?\d{3,4}", text), text
+
+
+def test_district_from_url():
+    from crawler.models import RawListing
+    raw = RawListing(source="homedy", url="https://homedy.com/ban-dat-quan-lien-chieu-da-nang/x-es1", source_id="1",
+                     title="Bán đất đường Nguyễn Xí", address="Đường Nguyễn Xí")
+    assert normalize(raw, TODAY).district == "Liên Chiểu"

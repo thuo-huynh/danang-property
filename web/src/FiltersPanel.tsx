@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { Legal, Listing, PropertyType, SourceId } from './types';
 import { LEGAL_NAMES, SOURCE_NAMES, TYPE_NAMES } from './types';
 import { DEFAULT_FILTERS, type Filters } from './filters';
@@ -17,6 +17,7 @@ function toggleIn<T>(list: T[], v: T): T[] {
 
 export function FiltersPanel({ items, filters: f, setFilters, onExport, onImport }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const [shownOnPhone, setShownOnPhone] = useState(false);
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setFilters({ ...f, [k]: v });
 
   const counts = useMemo(() => {
@@ -41,10 +42,15 @@ export function FiltersPanel({ items, filters: f, setFilters, onExport, onImport
   const num = (v: string) => (v === '' ? 0 : Math.max(0, Number(v)));
 
   return (
-    <aside className="panel" aria-label="Bộ lọc">
+    <aside className={shownOnPhone ? 'panel phone-open' : 'panel'} aria-label="Bộ lọc">
       <div className="panel-head">
         <h2>Bộ lọc</h2>
-        <button className="link" onClick={() => setFilters({ ...DEFAULT_FILTERS, sort: f.sort })}>Xóa lọc</button>
+        <div className="row-buttons">
+          <button className="link" onClick={() => setFilters({ ...DEFAULT_FILTERS, sort: f.sort })}>Xóa lọc</button>
+          <button className="link phone-only" aria-expanded={shownOnPhone} onClick={() => setShownOnPhone(!shownOnPhone)}>
+            {shownOnPhone ? 'Ẩn bộ lọc' : 'Hiện bộ lọc'}
+          </button>
+        </div>
       </div>
 
       <div className="group">

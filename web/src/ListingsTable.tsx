@@ -13,6 +13,7 @@ interface Props {
   today: Date;
   filters: Filters;
   setFilters: (f: Filters) => void;
+  firstRun: boolean;
 }
 
 const PAGE = 50;
@@ -21,7 +22,7 @@ const SORT_NAMES: Record<SortKey, string> = {
   perm2_asc: 'Giá/m² thấp nhất', area_desc: 'Diện tích lớn nhất', drop: 'Giảm giá nhiều nhất',
 };
 
-export function ListingsTable({ items, marks, toggle, today, filters, setFilters }: Props) {
+export function ListingsTable({ items, marks, toggle, today, filters, setFilters, firstRun }: Props) {
   const [shown, setShown] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
 
@@ -51,7 +52,7 @@ export function ListingsTable({ items, marks, toggle, today, filters, setFilters
           <tbody>
             {items.slice(0, shown).map((x) => {
               const m = marks[x.id];
-              const isNew = daysSince(x.firstSeen, today) < 1;
+              const isNew = !firstRun && daysSince(x.firstSeen, today) < 1;
               const drop = priceDrop(x);
               const where = [x.street, x.ward, x.district].filter(Boolean).join(', ');
               const expanded = open === x.id;

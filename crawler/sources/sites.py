@@ -47,20 +47,21 @@ def _type_from_url(url: str) -> str:
 def _crawl(
     name: str,
     fetcher: Fetcher,
-    page_url: Callable[[int], str],
+    sections: list[Callable[[int], str]],
     parse_page: Callable[[str], list[RawListing]],
     enrich: Callable[[RawListing, str], RawListing],
     known: set[str],
 ) -> list[RawListing]:
     found: dict[str, RawListing] = {}
-    for page in range(1, MAX_PAGES + 1):
-        html = fetcher.get(page_url(page), sample=page == 1)
-        if not html:
-            break
-        items = [x for x in parse_page(html) if x.source_id not in found]
-        if not items:
-            break
-        found.update((x.source_id, x) for x in items)
+    for page_url in sections:
+        for page in range(1, MAX_PAGES + 1):
+            html = fetcher.get(page_url(page), sample=page == 1 and not found)
+            if not html:
+                break
+            items = [x for x in parse_page(html) if x.source_id not in found]
+            if not items:
+                break
+            found.update((x.source_id, x) for x in items)
     details = 0
     for sid, item in found.items():
         if item.url in known or details >= MAX_DETAILS:
@@ -146,7 +147,7 @@ def crawl_mogi(known: set[str]) -> list[RawListing]:
     try:
         return _crawl(
             "mogi", f,
-            lambda p: f"{MOGI}/da-nang/mua-nha-dat" + (f"?cp={p}" if p > 1 else ""),
+            [lambda p: f"{MOGI}/da-nang/mua-nha-dat" + (f"?cp={p}" if p > 1 else "")],
             mogi_page, mogi_detail, known,
         )
     finally:
@@ -154,7 +155,8 @@ def crawl_mogi(known: set[str]) -> list[RawListing]:
 
 
 # --- Homedy -----------------------------------------------------------------
-# Listing: https://homedy.com/ban-nha-dat-da-nang/pN (18 per page)
+# Listing: https://homedy.com/ban-nha-dat-<quan>-da-nang/pN (18 per page). The
+# city-wide list stops at page 200 (3,600 listings), so crawl district by district.
 # Detail:  https://homedy.com/<ban-loai-quan>/<slug>-es<digits>
 
 HOMEDY = "https://homedy.com"
@@ -228,12 +230,22 @@ def homedy_detail(item: RawListing, html: str) -> RawListing:
     })
 
 
+HOMEDY_AREAS = [
+    "quan-hai-chau", "quan-thanh-khe", "quan-son-tra", "quan-ngu-hanh-son", "quan-lien-chieu",
+    "quan-cam-le", "huyen-hoa-vang",
+]
+
+
+def _homedy_section(slug: str) -> Callable[[int], str]:
+    return lambda p: f"{HOMEDY}/ban-nha-dat-{slug}-da-nang" + (f"/p{p}" if p > 1 else "")
+
+
 def crawl_homedy(known: set[str]) -> list[RawListing]:
     f = Fetcher(HOMEDY, "homedy")
     try:
         return _crawl(
             "homedy", f,
-            lambda p: f"{HOMEDY}/ban-nha-dat-da-nang" + (f"/p{p}" if p > 1 else ""),
+            [_homedy_section(slug) for slug in HOMEDY_AREAS],
             homedy_page, homedy_detail, known,
         )
     finally:

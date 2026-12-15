@@ -81,3 +81,9 @@ def test_cross_site_duplicates_merge():
     d = date(2026, 12, 1)
     out = merge([], {"muaban": [raw()], "alonhadat": [raw(source="alonhadat", url="https://y/9", source_id="9")]}, d)
     assert len(out) == 1 and len(out[0].sources) == 2
+
+
+def test_placeholders_and_ward_as_street():
+    x = normalize(raw(area_text="999999000 m2", address="Xã Hòa Khương, Hòa Vang"), date(2026, 12, 15))
+    assert x.area is None and x.pricePerM2 is None and x.street is None
+    assert normalize(raw(price_text="1 triệu"), date(2026, 12, 15)).price is None

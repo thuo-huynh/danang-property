@@ -58,7 +58,9 @@ export function App() {
   if (!data) return <div className="state">Đang tải tin rao…</div>;
 
   const open = data.items.filter((x) => x.status === 'open');
-  const newToday = open.filter((x) => daysSince(x.firstSeen, today) < 1).length;
+  // On the very first crawl every listing is "new"; only count from the second day on.
+  const firstRun = data.meta.history.length <= 1;
+  const newToday = firstRun ? 0 : open.filter((x) => daysSince(x.firstSeen, today) < 1).length;
   const stale = data.meta.sources.filter((s) => !s.ok);
 
   return (
@@ -115,7 +117,7 @@ export function App() {
         )}
         <section className="content">
           {tab === 'list' && (
-            <ListingsTable items={filtered} marks={marks} toggle={toggle} today={today} filters={filters} setFilters={setFilters} />
+            <ListingsTable items={filtered} marks={marks} toggle={toggle} today={today} filters={filters} setFilters={setFilters} firstRun={firstRun} />
           )}
           {tab === 'stats' && <Stats items={filtered} meta={data.meta} />}
           {tab === 'guide' && <Guide />}
