@@ -73,7 +73,8 @@ def main(argv: list[str] | None = None) -> int:
         error: str | None = None
         raws: list[RawListing] | None
         try:
-            raws = adapter()
+            known = {x.sources[0].url for x in previous if x.detailed and x.sources[0].source == source}
+            raws = adapter(known)
             expected = prev_counts.get(source, 0)
             if not raws:
                 raise RuntimeError("no listings found")

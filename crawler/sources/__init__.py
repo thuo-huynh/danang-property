@@ -7,4 +7,10 @@ from collections.abc import Callable
 
 from crawler.models import RawListing, SourceId
 
-ADAPTERS: dict[SourceId, Callable[[], list[RawListing]]] = {}
+from crawler.sources.sites import crawl_homedy, crawl_mogi
+
+# Each adapter gets the listing URLs it has already read a detail page for.
+ADAPTERS: dict[SourceId, Callable[[set[str]], list[RawListing]]] = {
+    "mogi": crawl_mogi,
+    "homedy": crawl_homedy,
+}

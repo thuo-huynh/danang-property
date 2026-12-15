@@ -81,7 +81,7 @@ def parse_area(text: str | None) -> float | None:
     t = fold(text)
     if not t:
         return None
-    m = re.search(_NUM + r"\s*(m2|m²|met vuong)", t.replace("m^2", "m2"))
+    m = re.search(_NUM + r"\s*(m\s?2|m²|met vuong)", t.replace("m^2", "m2"))
     if m:
         return _num(m.group(1))
     m = re.search(_NUM + r"\s*m?\s*x\s*" + _NUM, t)

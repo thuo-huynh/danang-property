@@ -44,6 +44,7 @@ class RawListing(BaseModel):
     lat: float | None = None
     lng: float | None = None
     posted_at: date | None = None
+    detailed: bool = False  # detail page was read
     # Description text, used only to infer missing fields. Never written to disk.
     text: str = ""
 
@@ -77,6 +78,7 @@ class Listing(BaseModel):
     lastSeen: date
     status: Status = "open"
     closedAt: date | None = None
+    detailed: bool = False  # detail page was read at least once
     # Price history: (date, VND) whenever the asking price changed.
     priceHistory: list[tuple[date, int]] = Field(default_factory=list)
 

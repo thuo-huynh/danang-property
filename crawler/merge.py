@@ -13,6 +13,7 @@ from crawler.normalize import (
 )
 
 CLOSED_RETENTION_DAYS = 60
+CARRIED = ("legal", "ward", "street", "lat", "lng", "direction", "bedrooms", "floors", "frontage", "detailed")
 
 
 def listing_key(raw: RawListing) -> str:
@@ -53,6 +54,7 @@ def normalize(raw: RawListing, today: date) -> Listing:
         frontage=raw.frontage_m,
         roadWidth=raw.road_m,
         direction=raw.direction,
+        detailed=raw.detailed,
         lat=round(raw.lat, 4) if raw.lat else None,  # ~10 m: enough for a map, not a doorstep
         lng=round(raw.lng, 4) if raw.lng else None,
         sources=[SourceLink(source=raw.source, url=raw.url)],
@@ -85,7 +87,13 @@ def merge(
             history = list(old.priceHistory)
             if new.price and (not history or history[-1][1] != new.price):
                 history.append((today, new.price))
+            # Detail fields are read once; listing pages do not repeat them.
+            carried = {
+                k: v for k, v in old.model_dump().items()
+                if k in CARRIED and v not in (None, "unknown") and getattr(new, k) in (None, "unknown", False)
+            }
             result[old.id] = new.model_copy(update={
+                **carried,
                 "firstSeen": old.firstSeen,
                 "postedAt": new.postedAt or old.postedAt,
                 "priceHistory": history[-20:],
