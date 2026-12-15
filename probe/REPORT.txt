@@ -1,0 +1,19 @@
+muaban robots 200
+muaban list 404 42211B final=https://muaban.net/bat-dong-san/ban-nha-dat-da-nang
+muaban detail links 0 e.g. []
+alonhadat robots 200
+alonhadat list 200 26170B final=https://alonhadat.com.vn/nha-dat/can-ban/da-nang/nha-dat.html
+alonhadat detail links 5 e.g. ['https://alonhadat.com.vn/dang-tin-nha-dat.html', 'https://alonhadat.com.vn/nha-moi-gioi.html', 'https://alonhadat.com.vn/tin-tuc-c4/kinh-nghiem.html']
+alonhadat detail 200 58729B https://alonhadat.com.vn/dang-tin-nha-dat.html
+chotot robots 403
+chotot list 403 5514B final=https://www.nhatot.com/mua-ban-bat-dong-san-da-nang
+chotot detail links 0 e.g. []
+mogi robots 200
+mogi list 200 81731B final=https://mogi.vn/da-nang/mua-nha-dat
+mogi detail links 15 e.g. ['https://mogi.vn/quan-thanh-khe/mua-dat-tho-cu/ban-dat-kiet-dien-bien-phu-thanh-khe-da-nang-95m-gia-nhinh-3-ty-id22759666', 'https://mogi.vn/quan-ngu-hanh-son/mua-nha-mat-tien-pho/ban-villa-ho-boi-lo-goc-2-mat-tien-nam-viet-a-198m-thu-nhap-60-trie-id22759663', 'https://mogi.vn/quan-hai-chau/mua-dat-tho-cu/ban-dat-lo-goc-2-mat-tien-le-co-hoa-cuong-da-nang-dien-tich-id22759501']
+mogi detail 200 84388B https://mogi.vn/quan-thanh-khe/mua-dat-tho-cu/ban-dat-kiet-dien-bien-phu-thanh-khe-da-nang-95m-gia-nhinh-3-ty-id22759666
+homedy robots 200
+homedy list 200 448200B final=https://homedy.com/ban-nha-dat-da-nang
+homedy detail links 18 e.g. ['https://homedy.com/ban-can-ho-quan-lien-chieu-da-nang/2pn-nha-moi-100-tang-cao-gia-chi-258-tyt-es3229340', 'https://homedy.com/ban-dat-quan-son-tra-da-nang/qua-dep-de-xay-toan-can-ho-7-tang-sat-song-han-dau-lung-tran-hung-dao-126m-126-ty-es3225453', 'https://homedy.com/ban-bat-dong-san-khac-quan-ngu-hanh-son-da-nang/toa-can-ho-5-tang-khue-my-15-195-ty-102m-ngang-6m-doanh-thu-85-trieu-thang-es3224488']
+homedy detail 200 602304B https://homedy.com/ban-can-ho-quan-lien-chieu-da-nang/2pn-nha-moi-100-tang-cao-gia-chi-258-tyt-es3229340
+batdongsan_robots_only robots 200

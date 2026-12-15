@@ -1,0 +1,50 @@
+User-agent: *
+
+Allow: /
+Disallow: /*?cIds=
+Disallow: /*?*&cIds=
+
+User-agent: Meta-ExternalAgent
+Crawl-delay: 10
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Crawl-delay: 10
+Allow: /
+
+User-agent: ClaudeBot
+Crawl-delay: 10
+Allow: /
+
+User-agent: GPTBot
+Crawl-delay: 10
+Allow: /
+
+User-agent: Anchor Browser
+Crawl-delay: 10
+Allow: /
+
+User-agent: Browserbase
+Crawl-delay: 10
+Allow: /
+
+User-agent: Cloudflare Crawler
+Crawl-delay: 10
+Allow: /
+
+User-agent: ProRataInc
+Crawl-delay: 10
+Allow: /
+
+User-agent: CCBot
+Crawl-delay: 10
+Allow: /
+
+Disallow: /microservice-architecture-router/
+Disallow: /microservice-architecture-router-mobile
+Disallow: /HandlerWeb/UserHandler.ashx?type=mobile&redirectUrl=
+
+Sitemap: https://batdongsan.com.vn/sitemap.xml
+Sitemap: https://batdongsan.com.vn/wiki/sitemaps/sitemap_index.xml
+Sitemap: https://batdongsan.com.vn/tin-tuc/sitemaps/sitemap_index.xml
+Sitemap: https://batdongsan.com.vn/phan-tich-danh-gia/sitemaps/sitemap_index.xml
